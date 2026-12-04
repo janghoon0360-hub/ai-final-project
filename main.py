@@ -9,7 +9,7 @@
     13주차의 첫 번째 일입니다. 고치기 전에 「명세」부터 복원하세요.
 """
 import csv
-
+from datetime import datetime, timedelta
 import config
 
 
@@ -36,7 +36,17 @@ def 정제(행들, 설정):
             continue
 
         try:
-            값 = int(원값)
+            if 설정["이름"] == "수면기록" and "~" in 원값:
+                시작문자, 종료문자 = 원값.split("~")
+                시작 = datetime.strptime(시작문자.strip(), "%H:%M")
+                종료 = datetime.strptime(종료문자.strip(), "%H:%M")
+
+                if 종료 < 시작:
+                    종료 += timedelta(days=1)
+
+                값 = (종료 - 시작).total_seconds() / 3600
+            else:
+                값 = int(원값)
         except ValueError:
             버림["숫자가 아님"] += 1
             continue
