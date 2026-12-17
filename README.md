@@ -27,4 +27,4 @@ pytest -v
 ## Who
 - 이름: 장훈
 - 학번: 2026100342
-- AI 사용: Claude를 시간 구간 환산 코드, 테스트 작성, README 초안에 사용
+- AI 사용: ChatGPT를 시간 구간 환산 코드, 테스트 작성에 사용. Claude를 README·reflection 초안 작성과 코드 이해에 사용
